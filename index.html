@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>거제도 펜션 통합 예약 현황 대시보드</title>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1600px; 
+            margin: 0 auto;
+            padding: 5px 10px; 
+            display: flex;
+            flex-direction: column;
+            min-height: 98vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 5px;
+            flex-shrink: 0;
+        }
+
+        header h1 {
+            font-size: 1.4em; 
+            color: #2c3e50;
+            margin: 5px 0;
+        }
+
+        .pension-grid {
+            display: flex;
+            gap: 10px; 
+            justify-content: center;
+            flex-wrap: wrap; 
+            flex-grow: 1;
+            align-content: flex-start;
+        }
+
+        .pension-card {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            width: 360px; 
+            height: 88vh; 
+            flex-shrink: 0;
+        }
+
+        .card-header {
+            background: #34495e;
+            color: white;
+            padding: 5px 10px; 
+            flex-shrink: 0;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 0.95em; 
+        }
+
+        .pension-url {
+            display: block;
+            font-size: 0.7em; 
+            color: #bdc3c7;
+            text-decoration: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            flex-grow: 1;
+            background-color: #fff;
+            overflow: hidden; 
+        }
+
+        /* 축소율을 55%로 적용하여 한 달 전체 데이터가 보이도록 설정 */
+        iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 181.81%;  /* 100을 0.55로 나눈 값 */
+            height: 181.81%; /* 100을 0.55로 나눈 값 */
+            border: none;
+            transform: scale(0.55); /* 화면을 55% 크기로 축소 */
+            transform-origin: top left; 
+        }
+
+        .card-footer {
+            padding: 4px 10px;
+            text-align: right;
+            border-top: 1px solid #eee;
+            flex-shrink: 0;
+        }
+
+        .btn-manage {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 3px 8px; 
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.75em;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🏖️ 거제도 펜션 통합 예약 현황</h1>
+        </header>
+
+        <div class="pension-grid">
+            <!-- 1: 착한바다펜션 -->
+            <div class="pension-card">
+                <div class="card-header">
+                    <h2>착한바다펜션</h2>
+                    <a href="https://booking.ddnayo.com/booking-calendar-status?accommodationId=2943&channelCode=0010" target="_blank" class="pension-url">booking.ddnayo.com/booking-calendar-status?accommodationId=2943&channelCode=0010</a>
+                </div>
+                <div class="iframe-container">
+                    <iframe src="https://booking.ddnayo.com/booking-calendar-status?accommodationId=2943&channelCode=0010" title="착한바다펜션 예약 현황"></iframe>
+                </div>
+                <div class="card-footer">
+                    <a href="https://booking.ddnayo.com/booking-calendar-status?accommodationId=2943&channelCode=0010" target="_blank" class="btn-manage">예약 관리</a>
+                </div>
+            </div>
+
+            <!-- 2: 그린드시펜션 -->
+            <div class="pension-card">
+                <div class="card-header">
+                    <h2>그린드시펜션</h2>
+                    <a href="https://booking.ddnayo.com/booking-calendar-status?accommodationId=3959&channelCode=0010" target="_blank" class="pension-url">booking.ddnayo.com/booking-calendar-status?accommodationId=3959&channelCode=0010</a>
+                </div>
+                <div class="iframe-container">
+                    <iframe src="https://booking.ddnayo.com/booking-calendar-status?accommodationId=3959&channelCode=0010" title="그린드시펜션 예약 현황"></iframe>
+                </div>
+                <div class="card-footer">
+                    <a href="https://booking.ddnayo.com/booking-calendar-status?accommodationId=3959&channelCode=0010" target="_blank" class="btn-manage">예약 관리</a>
+                </div>
+            </div>
+
+            <!-- 3: 거제 킨포크 펜션 -->
+            <div class="pension-card">
+                <div class="card-header">
+                    <h2>거제 킨포크 펜션</h2>
+                    <a href="https://booking.ddnayo.com/booking-calendar-status?accommodationId=2412&channelCode=0010" target="_blank" class="pension-url">booking.ddnayo.com/booking-calendar-status?accommodationId=2412&channelCode=0010</a>
+                </div>
+                <div class="iframe-container">
+                    <iframe src="https://booking.ddnayo.com/booking-calendar-status?accommodationId=2412&channelCode=0010" title="거제 킨포크 펜션 예약 현황"></iframe>
+                </div>
+                <div class="card-footer">
+                    <a href="https://booking.ddnayo.com/booking-calendar-status?accommodationId=2412&channelCode=0010" target="_blank" class="btn-manage">예약 관리</a>
+                </div>
+            </div>
+
+            <!-- 4: 마레포스펜션 -->
+            <div class="pension-card">
+                <div class="card-header">
+                    <h2>마레포스펜션</h2>
+                    <a href="https://booking.ddnayo.com/booking-calendar-status?accommodationId=8155&channelCode=0010" target="_blank" class="pension-url">booking.ddnayo.com/booking-calendar-status?accommodationId=8155&channelCode=0010</a>
+                </div>
+                <div class="iframe-container">
+                    <iframe src="https://booking.ddnayo.com/booking-calendar-status?accommodationId=8155&channelCode=0010" title="마레포스펜션 예약 현황"></iframe>
+                </div>
+                <div class="card-footer">
+                    <a href="https://booking.ddnayo.com/booking-calendar-status?accommodationId=8155&channelCode=0010" target="_blank" class="btn-manage">예약 관리</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
